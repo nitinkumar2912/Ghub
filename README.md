@@ -97,7 +97,7 @@ Requirements: Node.js 22+, npm, and Docker (or a local MongoDB). Cloudinary, Res
 
 6. Open [http://localhost:5173](http://localhost:5173). Create two accounts in separate browser profiles to try real-time messaging.
 
-For a separate frontend origin, set `CLIENT_URL` to the exact frontend origin. In production, use HTTPS and set `COOKIE_SAME_SITE=none` when the frontend and API are on different sites. The API checks the `Origin` header for state-changing requests.
+For a separate frontend origin, set `CLIENT_URL` to the exact frontend origin. When one deployment serves both the frontend and API, set it to that public HTTPS origin (for example, `https://<render-service>.onrender.com`); same-origin requests are also checked against the request's own origin. In production, use HTTPS and set `COOKIE_SAME_SITE=none` when the frontend and API are on different sites. The API checks the `Origin` header for state-changing requests.
 
 ## Tests and quality checks
 

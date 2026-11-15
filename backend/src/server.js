@@ -13,6 +13,7 @@ import { assertRequiredEnvironment, ENV } from "./lib/env.js";
 import Message from "./models/Message.js";
 import Session from "./models/Session.js";
 import User from "./models/User.js";
+import { isRequestOriginAllowed } from "./lib/origin.js";
 import authRoutes from "./routes/auth.route.js";
 import messageRoutes from "./routes/message.route.js";
 
@@ -54,8 +55,7 @@ app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use((req, res, next) => {
   if (
     !safeMethods.has(req.method) &&
-    req.headers.origin &&
-    !allowedOrigins.includes(req.headers.origin)
+    !isRequestOriginAllowed(req, req.headers.origin, allowedOrigins)
   ) {
     return res.status(403).json({ message: "Request origin is not allowed" });
   }
